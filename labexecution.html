@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Router Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    nav {
+      background: #f0f0f0;
+      padding: 1rem;
+    }
+    nav a {
+      margin-right: 1rem;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #007bff;
+    }
+    #content {
+      padding: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#/" id="homeLink">Home</a>
+    <a href="#/courses" id="coursesLink">Courses</a>
+    <a href="#/contact" id="contactLink">Contact</a>
+  </nav>
+
+  <div id="content">
+    <h2>Home Page</h2>
+  </div>
+
+  <script>
+    const content = document.getElementById("content");
+
+    function router() {
+      const hash = window.location.hash;
+
+      if (hash === "#/courses") {
+        content.innerHTML = "<h2>Courses Page</h2>";
+      } else if (hash === "#/contact") {
+        content.innerHTML = "<h2>Contact Page</h2>";
+      } else {
+        content.innerHTML = "<h2>Home Page</h2>";
+      }
+    }
+
+    window.addEventListener("hashchange", router);
+    window.addEventListener("load", router);
+  </script>
+</body>
+</html>
